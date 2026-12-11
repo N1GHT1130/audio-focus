@@ -1,2 +1,19 @@
-# audio-focus
-A Windows desktop app that automatically lowers background music when a meeting app or microphone has audio.
+# AudioFocus
+
+AudioFocus 是一个面向 Windows 的自动音频压低（audio ducking）项目。线上会议有人说话时，它会降低背景音乐音量。等会议声音和麦克风都安静一段时间，音乐就会恢复到你设定的音量。
+
+**当前进度** · 仓库已初始化，首版功能待开发。见 [MVP Issue #1](https://github.com/N1GHT1130/audio-focus/issues/1)。
+
+## 首版使用场景
+
+Chrome 播放 YouTube Music，Teams 或 Zoom 用于开会。同时启用会议应用和本机麦克风作为触发来源。任一来源的声音超过阈值，就压低 Chrome 的音量。会议中短暂停顿时，保持低音量一段时间，避免音乐在每句话之间反复变大。
+
+首版按 Windows 应用音频会话识别和调节音量。同一浏览器里的会议和音乐标签页可能共用会话。使用 Google Meet 网页版时，可让 Edge 负责开会，Chrome 负责播放 YouTube Music。
+
+## 开发路线
+
+1. **首版** · 用 C#、.NET、WPF 和 NAudio 实现来源和目标选择、实时电平、音量渐变、安静后恢复，以及关闭时恢复。
+2. **日常使用** · 保存设置、支持系统托盘，处理应用重启和音频设备切换，并打包为独立运行的 Windows 程序。
+3. **按需改进** · 在实际使用中评估背景噪音误触发，再决定是否加入人声检测或多套规则。
+
+音频电平检测和音量调节在本机进行。项目计划只读取电平，不保存或上传录音。
